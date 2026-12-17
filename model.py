@@ -79,12 +79,12 @@ class ActiveFeatures(torch.autograd.Function):
         pre ,threshold = ctx.saved_tensors
         eps = ctx.eps
 
-        mask = (pre> threshold)
-        grad_pre = mask * grad_out
+        grad_pre = torch.zeros_like(pre)
 
         near = ((pre -threshold).abs() < eps).float()
         near = near/ (2 * eps)
         grad_thr = -near * grad_out
         grad_thr = grad_thr.reshape(-1 , grad_thr.shape[-1]).sum(0)
+        
 
         return grad_pre , grad_thr , None

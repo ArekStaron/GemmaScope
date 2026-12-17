@@ -1,4 +1,4 @@
-Pobierz model gemma 2B wersja do torcha 
+
 Zrób GemmaScope:
     Jak?
     Jak działa dokładnie:

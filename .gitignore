@@ -1,0 +1,5 @@
+# Lokalny plik typow dla Pylance
+typings/
+CLAUDE.md
+__pycache__/
+*.pt
